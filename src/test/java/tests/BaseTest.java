@@ -10,6 +10,8 @@ import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.testng.ITestContext;
 import org.testng.annotations.*;
+import pages.DetailViewPage;
+import pages.NewAccountPage;
 
 
 import java.time.Duration;
@@ -19,6 +21,8 @@ import java.util.HashMap;
 public class BaseTest {
 
     WebDriver driver;
+    NewAccountPage newAccountPage;
+    DetailViewPage detailViewPage;
 
     @Parameters({"browser"})
     @BeforeMethod(alwaysRun = true)
@@ -45,6 +49,10 @@ public class BaseTest {
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
 
         iTestContext.setAttribute("driver", driver);
+        driver.manage().window().maximize();
+
+        newAccountPage = new NewAccountPage(driver);
+        detailViewPage = new DetailViewPage(driver);
     }
 
     @AfterMethod(alwaysRun = true)
